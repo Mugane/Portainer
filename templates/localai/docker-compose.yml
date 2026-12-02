@@ -5,6 +5,7 @@ services:
 
   latest-gpu-nvidia-cuda-12:
     image: docker.io/localai/localai:latest-gpu-nvidia-cuda-12
+    runtime: nvidia # Fix for https://github.com/NVIDIA/nvidia-container-toolkit/issues/1744 (NVIDIA legacy hook GPU loss after systemd daemon-reload)
     profiles: ["never"]
     deploy:
       resources:
@@ -16,6 +17,7 @@ services:
 
   latest-gpu-nvidia-cuda-13:
     image: docker.io/localai/localai:latest-gpu-nvidia-cuda-13
+    runtime: nvidia
     profiles: ["never"]
     deploy:
       resources:
@@ -42,6 +44,7 @@ services:
 
   latest-gpu-vulkan-nvidia:
     image: docker.io/localai/localai:latest-gpu-vulkan
+    runtime: nvidia
     profiles: ["never"]
     deploy:
       resources:
@@ -68,6 +71,7 @@ services:
 
   latest-nvidia-l4t-arm64:
     image: docker.io/localai/localai:latest-nvidia-l4t-arm64
+    runtime: nvidia
     profiles: ["never"]
     deploy:
       resources:
@@ -79,6 +83,7 @@ services:
 
   latest-nvidia-l4t-arm64-cuda-13:
     image: docker.io/localai/localai:latest-nvidia-l4t-arm64-cuda-13
+    runtime: nvidia
     profiles: ["never"]
     deploy:
       resources:
