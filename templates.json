@@ -133,6 +133,47 @@
 ,
     {
       "type": 3,
+      "name": "headlamp",
+      "title": "Headlamp",
+      "description": "Web-based Kubernetes dashboard.",
+      "categories": [ "DevOps" ],
+      "platform": "linux",
+      "note": "The Dynamic Clusters plugin is included for adding kubeconfigs through the UI. This standalone Docker deployment does not provide Headlamp's per-request OIDC authentication; keep it behind a trusted VPN or authentication gateway.",
+      "env": [
+        {
+          "name": "HEADLAMP_CONTAINER_NAME",
+          "label": "Container name",
+          "default": "headlamp",
+          "description": "Name of the Headlamp container."
+        },
+        {
+          "name": "HEADLAMP_VERSION",
+          "label": "Version (tag)",
+          "default": "latest",
+          "description": "Headlamp image tag."
+        },
+        {
+          "name": "HEADLAMP_PORT",
+          "label": "Web UI port",
+          "default": "4466",
+          "description": "Host port mapped to Headlamp's web interface."
+        },
+        {
+          "name": "HEADLAMP_DATA",
+          "label": "Data folder",
+          "default": "",
+          "description": "Absolute host directory for Headlamp configuration and user-installed plugins.",
+          "required": true
+        }
+      ],
+      "repository": {
+        "url": "https://github.com/Mugane/Portainer",
+        "stackfile": "templates/headlamp/docker-compose.yml"
+      },
+      "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgICAgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIgogICAgIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5IZWFkbGFtcDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkhlYWRsYW1wIGxvZ28gd2l0aCBhbiBlbWJlZGRlZCBsaWdodCB2ZXJzaW9uIGFuZCBkYXJrIHZlcnNpb24uIFRoZSB2ZXJzaW9uIG1hdGNoaW5nIHRoZSBzeXN0ZW0gY29sb3VyIHNjaGVtZSBpcyBkaXNwbGF5ZWQgYXV0b21hdGljYWxseS48L2Rlc2M+CiAgPHN0eWxlPgogICAgLmRhcmstbG9nbyB7IGRpc3BsYXk6IG5vbmU7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmxpZ2h0LWxvZ28geyBkaXNwbGF5OiBub25lOyB9CiAgICAgIC5kYXJrLWxvZ28geyBkaXNwbGF5OiBpbmxpbmU7IH0KICAgIH0KICA8L3N0eWxlPgogIDxnIGNsYXNzPSJsaWdodC1sb2dvIj4KICAgIDxwYXRoIGZpbGw9IiMwMDAwMDAiCiAgICAgICAgICBkPSJNMjA5IDc0SDMwOVYxMTVMMzc5IDEzOVYxOTBMMzk3IDIyM1YzMDNMMzgwIDMzM0wzOTcgMzg4TDI1NiA0MzVMMTE1IDM4OEwxMzIgMzMzTDExNSAzMDNWMjIzTDEzMyAxOTBWMTM5TDIwOSAxMTVaIi8+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTUiIHI9IjY3IiBmaWxsPSIjRkZEMjFGIi8+CiAgPC9nPgogIDxnIGNsYXNzPSJkYXJrLWxvZ28iPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIKICAgICAgICAgIGQ9Ik0yMDkgNzRIMzA5VjExNUwzNzkgMTM5VjE5MEwzOTcgMjIzVjMwM0wzODAgMzMzTDM5NyAzODhMMjU2IDQzNUwxMTUgMzg4TDEzMiAzMzNMMTE1IDMwM1YyMjNMMTMzIDE5MFYxMzlMMjA5IDExNVoiLz4KICAgIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NSIgcj0iNjciIGZpbGw9IiNGRkQyMUYiLz4KICA8L2c+Cjwvc3ZnPg=="
+    },
+    {
+      "type": 3,
       "name": "langflow",
       "title": "Langflow",
       "description": "Visual low-code platform for building, running, and deploying AI agents and workflows.",
