@@ -1,0 +1,40 @@
+services:
+  headlamp:
+    container_name: ${HEADLAMP_CONTAINER_NAME:-headlamp}
+    image: ghcr.io/headlamp-k8s/headlamp:${HEADLAMP_VERSION:-latest}
+    restart: unless-stopped
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        mkdir -p /home/headlamp/.config/Headlamp
+        chown -R headlamp:headlamp /home/headlamp/.config/Headlamp
+        exec su -l -s /bin/sh -c 'exec /headlamp/headlamp-server -html-static-dir /headlamp/frontend -plugins-dir=/headlamp/plugins -enable-dynamic-clusters' headlamp
+    ports:
+      - "${HEADLAMP_PORT:-4466}:4466"
+    volumes:
+      - "${HEADLAMP_DATA}:/home/headlamp/.config/Headlamp"
+    build:
+      context: .
+      args:
+        HEADLAMP_VERSION: ${HEADLAMP_VERSION:-latest}
+      dockerfile_inline: |
+        ARG HEADLAMP_VERSION=latest
+        FROM ghcr.io/headlamp-k8s/headlamp:$${HEADLAMP_VERSION}
+        ARG HEADLAMP_VERSION
+        USER root
+        RUN apk add --no-cache --virtual .plugin-build-deps nodejs npm git python3 make g++ \
+            && if [ "$${HEADLAMP_VERSION}" = "latest" ]; then SOURCE_REF=main; else SOURCE_REF="$${HEADLAMP_VERSION}"; fi \
+            && git clone --depth 1 --branch "$${SOURCE_REF}" https://github.com/kubernetes-sigs/headlamp.git /tmp/headlamp \
+            && mkdir -p /tmp/hp \
+            && cp -a /tmp/headlamp/plugins/examples/dynamic-clusters /tmp/hp/dynamic-clusters \
+            && cp -a /tmp/headlamp/plugins/headlamp-plugin /tmp/hp/headlamp-plugin \
+            && cd /tmp/hp \
+            && chmod +x ./headlamp-plugin/install-dependencies.sh \
+            && ./headlamp-plugin/install-dependencies.sh \
+            && ./headlamp-plugin/bin/headlamp-plugin.js build ./dynamic-clusters \
+            && ./headlamp-plugin/bin/headlamp-plugin.js extract ./dynamic-clusters /headlamp/plugins \
+            && chown -R headlamp:headlamp /headlamp/plugins \
+            && apk del .plugin-build-deps \
+            && rm -rf /tmp/headlamp /tmp/hp /root/.npm
+    pull_policy: build
